@@ -1,0 +1,184 @@
+.login {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column; /* Добавляем column направление */
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative; /* Добавляем для позиционирования сообщений */
+}
+
+.login-container {
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    padding: 40px;
+    width: 60%;
+    max-width: 500px; /* Добавляем максимальную ширину */
+    animation: slideUp 0.5s ease-out;
+    position: relative; /* Для правильного позиционирования */
+    z-index: 1; /* Чтобы контейнер был над сообщениями */
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.login-container h1 {
+    color: #333;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 28px; /* Исправлено font-style на font-size */
+    font-weight: 600;
+}
+
+.login-container input {
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    border: 2px solid #e1e5e9;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.login-container input:focus {
+    outline: none;
+    border-color: #8a8a8a;
+}
+
+.login-container input::placeholder {
+    color: #a0aec0;
+}
+
+.login-container button {
+    display: block;
+    float: right;
+    width: 45%;
+    padding: 14px;
+    background-color: #f0f0f0; /* Добавляем цвет фона для видимости */
+    color: rgb(0, 0, 0);
+    border: 1px solid #ddd; /* Добавляем границу */
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-container button:hover {
+    transform: translateY(-2px);
+    background-color: #e0e0e0; /* Добавляем hover эффект */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.login-container button:active {
+    transform: translateY(0);
+}
+
+/* Очищаем float после кнопки */
+.login-container::after {
+    content: '';
+    display: table;
+    clear: both;
+}
+
+/* Стили для сообщений (загрузка и ошибка) */
+.login-message {
+    position: absolute; /* Абсолютное позиционирование */
+    top: 0; /* Размещаем вверху контейнера */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 500px; /* Такая же ширина как у login-container */
+    text-align: center;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    animation: fadeIn 0.3s ease;
+    z-index: 10; /* Поверх других элементов */
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+/* Сообщение о загрузке */
+.loading-message {
+    background-color: rgba(102, 126, 234, 0.1);
+    color: #667eea;
+    border: 1px solid rgba(102, 126, 234, 0.3);
+}
+
+/* Сообщение об ошибке */
+.error-message {
+    background-color: rgba(245, 101, 101, 0.1);
+    color: #f56565;
+    border: 1px solid rgba(245, 101, 101, 0.3);
+}
+
+/* Альтернативный вариант - сообщения под формой */
+.login-messages {
+    width: 100%;
+    max-width: 500px;
+    margin-top: 20px;
+}
+
+.login-messages h1 {
+    text-align: center;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin: 10px 0;
+    animation: fadeIn 0.3s ease;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Для мобильных устройств */
+@media (max-width: 768px) {
+    .login-container {
+        width: 90%;
+        padding: 30px;
+    }
+    
+    .login-container button {
+        width: 40%;
+    }
+    
+    .login-message {
+        width: 90%;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-container {
+        width: 95%;
+        padding: 20px;
+    }
+    
+    .login-container h1 {
+        font-size: 24px;
+    }
+    
+    .login-container button {
+        width: 50%;
+        padding: 12px;
+    }
+}
